@@ -95,9 +95,11 @@ I have adapted its `ForecastOrigin` and macro-release-availability rules into a 
 
 - [Original-method excerpt: documentation and source references](docs/original-method-excerpt.md)
 - [`src/forecast_origin_contract.py`](src/forecast_origin_contract.py) — reconstructed timing contract with explicit guards against future observations
-- [`tests/test_forecast_origin_contract.py`](tests/test_forecast_origin_contract.py) — four additional tests for release timing and index validity
+- [`tests/test_forecast_origin_contract.py`](tests/test_forecast_origin_contract.py) — four tests for release timing and index validity
+- [`src/kalman_one_state_excerpt.py`](src/kalman_one_state_excerpt.py) — selected, source-derived one-state prediction-error Kalman filtering from **Supplementary Listing 27**.
+- [`tests/test_kalman_one_state_excerpt.py`](tests/test_kalman_one_state_excerpt.py) — four tests of the Kalman recursion
 
-**This is an adapted, tested excerpt of a genuine thesis method; it does not independently reproduce the MIDAS, Kalman or empirical forecasting results.**
+**These are tested adaptations of two genuine thesis methods (timing safeguards and the one-state filter recursion).** They do not reproduce the estimated MIDAS/MF-KF models or the empirical forecast results.
 
 ## 6. Original research notebook and provenance
 
@@ -113,7 +115,7 @@ The original 187-page PDF is not hosted here because its front matter contains p
 - [x] Verified the headline numbers against the original thesis.
 - [x] Added all 20 case–horizon comparisons and a visual heatmap.
 - [x] Added a standalone synthetic Python demo; executed it with a fixed seed.
-- [x] Passed **eight** Python tests across the synthetic demonstration and the original-method-derived timing excerpt.
+- [x] Passed **12** Python tests: four synthetic forecast-demo tests, four release-timing tests and four one-state Kalman-filter tests.
 - [x] Added a cleaned, original-method-derived timing excerpt from the Supplementary Material (not the full notebook).
 - [ ] Prepare and re-run additional original MIDAS/Kalman source where feasible, with required dependencies and data documented.
 - [ ] Review final content before making this repository public.
