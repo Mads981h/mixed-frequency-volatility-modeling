@@ -122,3 +122,14 @@ The original 187-page PDF is not hosted here because its front matter contains p
 
 ---
 **Portfolio message:** My interest lies in combining mathematical modelling, sound data foundations and clear decision-focused communication — not merely applying the most complicated model.
+
+
+## The wider portfolio
+
+**Data and forecasting:** design leakage-resistant evaluation, compare technical alternatives and communicate uncertainty before making decisions.
+
+This is one of four complementary case studies spanning **business analysis, data analytics, process automation and quantitative modelling**.
+
+[Business process automation](https://github.com/Mads981h/business-process-automation) · [State-space pairs trading](https://github.com/Mads981h/state-space-pairs-trading) · [High-frequency price modelling](https://github.com/Mads981h/applied_time_series_econometrics_project)
+
+All four projects are currently private while being reviewed for a coordinated launch.
