@@ -4,6 +4,8 @@
 **MSc Mathematics–Economics thesis · Aarhus University · June 2026**  
 **Python · Forecasting · MIDAS · Kalman filtering · State-space modelling · Statistical validation**
 
+**[🇩🇰 Dansk case: problem, teknisk tilgang og resultat](docs/case-dansk.md)** · [Original empirical results and caveats](docs/empirical-results.md)
+
 > **The problem:** Market measurements arrive daily or intradaily, while macroeconomic series are published on monthly and quarterly calendars. Can their information be combined without losing timeliness or accidentally using future releases?
 
 > **My approach:** Compare mixed-frequency MIDAS and Kalman-filter models with AR, ARIMA and GARCH under the **same observed information set, release dates, forecast origins and evaluation criteria**.
