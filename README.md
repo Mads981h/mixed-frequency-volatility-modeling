@@ -128,7 +128,7 @@ The original 187-page PDF is not hosted here because its front matter contains p
 - [x] Passed **12** Python tests: four synthetic forecast-demo tests, four release-timing tests and four one-state Kalman-filter tests.
 - [x] Added a cleaned, original-method-derived timing excerpt from the Supplementary Material (not the full notebook).
 - [ ] Prepare and re-run additional original MIDAS/Kalman source where feasible, with required dependencies and data documented.
-- [ ] Review final content before making this repository public.
+- [x] Publish the source-labelled case and synthetic examples. Reproducing the full original research notebook remains optional future work.
 
 ---
 **Portfolio message:** My interest lies in combining mathematical modelling, sound data foundations and clear decision-focused communication — not merely applying the most complicated model.
@@ -142,4 +142,4 @@ This is one of four complementary case studies spanning **business analysis, dat
 
 [Business process automation](https://github.com/Mads981h/business-process-automation) · [State-space pairs trading](https://github.com/Mads981h/state-space-pairs-trading) · [High-frequency price modelling](https://github.com/Mads981h/applied_time_series_econometrics_project)
 
-All four projects are currently private while being reviewed for a coordinated launch.
+All four portfolio cases are publicly available; see the linked projects above.
