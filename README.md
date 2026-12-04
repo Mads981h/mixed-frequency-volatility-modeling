@@ -77,6 +77,14 @@ The repository includes **new, self-contained code** to illustrate the concepts 
 - [`tests/test_demo.py`](tests/test_demo.py): tests for release timing, features, weights and filter outputs.
 - [`docs/synthetic-demo.md`](docs/synthetic-demo.md): all important limitations, including **oracle Kalman parameters**.
 
+### What the simulation actually looks like
+
+![Synthetic latent-signal extraction comparing noisy observations and Kalman filters](figures/synthetic_signal_extraction.svg)
+
+*New Python-generated example: a synthetic latent state and noisy daily/sparse measurements. The Kalman filters are supplied with the **true simulated parameters**; this is **not** a fair fitted-model competition or a reproduction of thesis Table 13.*
+
+[See the synthetic one-day RMSE comparison](figures/synthetic_forecast_rmse.svg) — illustrative forecasts only, **not** the empirical 7.93% result.
+
 Run from repository root:
 
 ```bash
