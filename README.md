@@ -1,6 +1,8 @@
 # Mixed-Frequency Volatility Modeling
 ### When does using information at different frequencies improve forecasting?
 
+![Automated Python tests](https://github.com/Mads981h/mixed-frequency-volatility-modeling/actions/workflows/python-tests.yml/badge.svg)
+
 **MSc Mathematics–Economics thesis · Aarhus University · June 2026**  
 **Python · Forecasting · MIDAS · Kalman filtering · State-space modelling · Statistical validation**
 
