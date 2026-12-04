@@ -1,4 +1,4 @@
-# Selected original method: forecast-origin and release-timing safeguards
+# Selected original methods: forecast-timing safeguards and one-state Kalman filtering
 
 **Source:** The author's *Supplementary Material for Master's Thesis* (5 June 2026), Section **3.1–3.4**, especially Listings **8–12** on pp. **10–13** of the supplementary document. Section 4 describes the forecast origin/refit calendar; Sections 5.4–5.6 document MIDAS and Kalman estimation.
 
@@ -22,6 +22,15 @@ python -m unittest discover -s tests -v
 ```
 
 It is **not** the complete macro calendar (which includes heterogeneous release lags, late releases, missing releases and GDP quarterly timing); **not** the full thesis estimator; and **not** an independent reproduction of thesis Table 13.
+
+## One-state Kalman-filter excerpt (Supplement Section 5.5)
+
+The original supplementary document **Listing 27, p. 26** records a one-state Kalman prediction-error recursion with observation error, forecast-error variance, filtered mean/variance and Gaussian prediction-error log-likelihood.
+
+- [`src/kalman_one_state_excerpt.py`](../src/kalman_one_state_excerpt.py): a small **adaptation of that documented recursion**, with fixed parameters and basic numerical input validation.
+- [`tests/test_kalman_one_state_excerpt.py`](../tests/test_kalman_one_state_excerpt.py): four tests covering a hand-computed update, finite multi-step behaviour, measurement precision and invalid inputs.
+
+This is the **filtering recursion**, not an estimation of the full MF-KF-1S measurement system, not the two-state model, and not a reproduction of thesis forecast metrics. Both original-method excerpts were run locally and passed **eight tests together**.
 
 ## Why this matters beyond financial volatility
 
