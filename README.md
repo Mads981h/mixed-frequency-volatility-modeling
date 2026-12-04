@@ -87,7 +87,19 @@ This creates two SVG figures locally. The demonstration uses **no FRED, Yahoo Fi
 
 **Important:** The Python demonstration is **not the original estimated MIDAS/Kalman research pipeline**. Its results must not be confused with the empirical 18/20 or 7.93%. The Kalman example is given true synthetic model parameters, while the AR and lag-weighted regression parameters are fitted.
 
-## 5. Original research notebook and provenance
+## 5. Selected original methodology: the forecast-timing contract
+
+The newly supplied **75-page Supplementary Material (June 2026)** documents implementation decisions and selected source excerpts. It confirms, for example, that a forecast at day `t` can only use observations and macro releases known by the close of that day.
+
+I have adapted its `ForecastOrigin` and macro-release-availability rules into a **small executable Python example**, rather than uploading the full, personally identifying PDF:
+
+- [Original-method excerpt: documentation and source references](docs/original-method-excerpt.md)
+- [`src/forecast_origin_contract.py`](src/forecast_origin_contract.py) — reconstructed timing contract with explicit guards against future observations
+- [`tests/test_forecast_origin_contract.py`](tests/test_forecast_origin_contract.py) — four additional tests for release timing and index validity
+
+**This is an adapted, tested excerpt of a genuine thesis method; it does not independently reproduce the MIDAS, Kalman or empirical forecasting results.**
+
+## 6. Original research notebook and provenance
 
 The original diagnostic notebook contains substantial code for the measurement-system extension, but it has machine-specific paths, external API dependencies and cached output. It is also **not the full thesis codebase**, so I have not uploaded it unreviewed.
 
@@ -101,8 +113,9 @@ The original 187-page PDF is not hosted here because its front matter contains p
 - [x] Verified the headline numbers against the original thesis.
 - [x] Added all 20 case–horizon comparisons and a visual heatmap.
 - [x] Added a standalone synthetic Python demo; executed it with a fixed seed.
-- [x] Passed four reproducibility tests.
-- [ ] Prepare and re-run a cleaned, shareable subset of the original research notebook.
+- [x] Passed **eight** Python tests across the synthetic demonstration and the original-method-derived timing excerpt.
+- [x] Added a cleaned, original-method-derived timing excerpt from the Supplementary Material (not the full notebook).
+- [ ] Prepare and re-run additional original MIDAS/Kalman source where feasible, with required dependencies and data documented.
 - [ ] Review final content before making this repository public.
 
 ---
