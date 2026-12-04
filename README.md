@@ -1,60 +1,107 @@
 # Mixed-Frequency Volatility Modeling
-#### MSc Thesis · Aarhus University · June 2026
+### When does using information at different frequencies improve forecasting?
 
-**The challenge:** How can we forecast volatility when market data arrives daily or intradaily, while macroeconomic information is released monthly or quarterly — often with delays?
+**MSc Mathematics–Economics thesis · Aarhus University · June 2026**  
+**Python · Forecasting · MIDAS · Kalman filtering · State-space modelling · Statistical validation**
 
-**My contribution:** Compare models under the *same observed-only information set*, ensuring release-aligned forecasts rather than using information that would not yet have been available.
+> **The problem:** Market measurements arrive daily or intradaily, while macroeconomic series are published on monthly and quarterly calendars. Can their information be combined without losing timeliness or accidentally using future releases?
 
-## Problem → Method → Result
+> **My approach:** Compare mixed-frequency MIDAS and Kalman-filter models with AR, ARIMA and GARCH under the **same observed information set, release dates, forecast origins and evaluation criteria**.
 
-### Problem
-Aggregating everything to a common frequency discards timely information. Ignoring publication dates introduces look-ahead bias. We need a fair comparison of approaches to volatility forecasting.
+## The findings — original empirical research
 
-### Methods
-- **Benchmarks:** AR, ARIMA and GARCH.
-- **Mixed-frequency:** MIDAS and one-/two-state Kalman-filter state-space models.
-- **Simulation:** latent-volatility Log-OU and CIR designs with different measurement conditions.
-- **Empirical forecast target:** a daily S&P 500 log-OHLC realized-variance proxy.
-- **Information:** daily market data, release-aligned macro data and intraday ETF aggregates.
-- **Horizons:** 1, 5, 21 and 63 trading days.
-- **Evaluation:** common forecast origins, out-of-sample RMSE, statistical tests and diagnostic robustness checks.
-
-### Results from the *original* thesis
-
-| Finding | Value |
+| Finding | Thesis result |
 |---|---:|
-| Best mixed-frequency model beat best benchmark | **18 of 20** case–horizon comparisons |
-| Average RMSE improvement | **7.93%** |
-| Case–horizon comparisons with one-sided MSE support | **10 of 20** |
+| Comparisons where the best mixed-frequency model beat the best benchmark | **18 / 20** |
+| Average out-of-sample RMSE improvement | **7.93%** |
+| Comparisons with one-sided MSE support at **10% significance** | **10 / 20** |
 
-These results are **conditional, not universal**: timely and relevant information helps; redundant measurements, weaker identification and shorter effective samples can hurt. **18/20 is not 18 statistically significant wins.**
+![Heatmap of actual out-of-sample RMSE gains from Table 13](figures/empirical_rmse_heatmap.svg)
 
-## Technical thinking
+**Read this carefully:** These results are **not universal** or all statistically significant. In particular, the richest high-dimensional information case (**All**) underperformed at one-month and one-quarter horizons. It was evaluated on **11** forecast origins, whereas the other four cases had **51** origins.
 
-```text
-Market + release-aligned macro + intraday signals
-                     ↓
-         Common observed information set
-                     ↓
-        ┌────────────┴─────────────┐
-   AR / ARIMA / GARCH        MIDAS / MF-KF-1S / MF-KF-2S
-        └────────────┬─────────────┘
-                     ↓
-          Comparable OOS forecasts
-                     ↓
-    RMSE · uncertainty · model diagnostics
+**[Explore the 20 results and methodology](docs/empirical-results.md)** · [Download transcribed Table 13 as CSV](results/empirical_headline_table13.csv)
+
+## 1. The business and analytical question
+
+Financial risk models rely on forecasts of volatility — a latent state measured only imperfectly. The practical challenge is not simply to add more variables, but to decide **which signals are timely, trustworthy and useful at the chosen forecast horizon**.
+
+A macroeconomic figure observed for a particular month may not have been published on that month's last day. A model that uses it too early creates **information leakage**, making its results look better than a real forecasting system could achieve.
+
+## 2. Research design
+
+| Aspect | Main thesis design |
+|---|---|
+| Baselines | AR, ARIMA, GARCH |
+| Mixed-frequency models | MIDAS, MF-KF-1S, MF-KF-2S |
+| Structural simulation | Log-OU and CIR volatility processes |
+| Main empirical target | S&P 500 log-OHLC realized-variance proxy |
+| Information cases | Pure, Macro, Daily, Macro–Daily, All |
+| Forecast horizons | 1, 5, 21, 63 trading days |
+| Validation | RMSE, one-sided MSE comparisons and additional diagnostics |
+
+The Monte Carlo study explored **when** different architectures should work, including how Kalman models behave under Gaussian vs nonlinear/non-Gaussian volatility dynamics. The empirical comparison then tested the mechanisms on noisy observed market and macro-financial measurements.
+
+```mermaid
+flowchart TD
+    A["Observed S&P 500 volatility proxy"] --> E["Fair forecast comparison"]
+    B["Daily market information"] --> C["Release-aligned information set"]
+    D["Monthly and quarterly macro releases"] --> C
+    C --> E
+    E --> F["AR · ARIMA · GARCH"]
+    E --> G["MIDAS · MF-KF-1S · MF-KF-2S"]
+    F --> H["Out-of-sample evaluation"]
+    G --> H
+    H --> I["RMSE · tests · diagnostics"]
 ```
 
-## What this demonstrates
+## 3. What the results taught me
 
-**Python, quantitative modelling, experimental design, model validation and interpretation.** The most transferable lesson is that data timing, measurement quality and model complexity matter as much as algorithm choice.
+- **Timing matters:** data can only enter after they become observable.
+- **More data is not always better:** redundant predictors, parameter uncertainty and short effective samples can offset information gains.
+- **Architecture matters conditionally:** MIDAS is a practical direct forecasting method; Kalman filtering can add value when signals are noisy and a latent state must be estimated.
+- **Model selection needs uncertainty:** a lower RMSE point estimate is not necessarily a statistically decisive victory.
+- **Horizon matters:** a useful daily market signal and a slow macroeconomic release contribute on different timescales.
 
-## Status and source
+These lessons transfer to forecasting, risk analysis, demand planning and other data-driven decision problems.
 
-This README is based on my original 187-page thesis, *Mixed-Frequency Volatility Modeling: A Comparative Study of MIDAS, State-Space Models, and Single-Frequency Benchmarks* (submitted 5 June 2026).
+## 4. Reproducible, educational Python demonstration
 
-A separate diagnostic notebook exists, but it contains dependencies on external data and is **not the entire thesis codebase**. It will only be included after additional technical review. See [reproducibility notes](docs/reproducibility.md).
+The repository includes **new, self-contained code** to illustrate the concepts on *synthetic data*:
 
-**Current status:** Accurate report-based presentation, not yet a complete public one-click reproduction. The original PDF is omitted because it includes personal academic identifiers.
+- [`src/synthetic_mixed_frequency_demo.py`](src/synthetic_mixed_frequency_demo.py): simulate a persistent latent state; create noisy daily and sparse released signals; compare a fitted AR model with a fixed lag-weighted regression; illustrate Kalman signal extraction.
+- [`tests/test_demo.py`](tests/test_demo.py): tests for release timing, features, weights and filter outputs.
+- [`docs/synthetic-demo.md`](docs/synthetic-demo.md): all important limitations, including **oracle Kalman parameters**.
 
-*For recruiters: this project illustrates disciplined forecasting, data integrity and making complex models explainable to decision-makers.*
+Run from repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python src/synthetic_mixed_frequency_demo.py --output figures
+python -m unittest discover -s tests -v
+```
+
+This creates two SVG figures locally. The demonstration uses **no FRED, Yahoo Finance or other external data sources**.
+
+**Important:** The Python demonstration is **not the original estimated MIDAS/Kalman research pipeline**. Its results must not be confused with the empirical 18/20 or 7.93%. The Kalman example is given true synthetic model parameters, while the AR and lag-weighted regression parameters are fitted.
+
+## 5. Original research notebook and provenance
+
+The original diagnostic notebook contains substantial code for the measurement-system extension, but it has machine-specific paths, external API dependencies and cached output. It is also **not the full thesis codebase**, so I have not uploaded it unreviewed.
+
+- [Notebook audit and publication checklist](docs/notebook-audit.md)
+- [Reproducibility roadmap](docs/reproducibility.md)
+
+The original 187-page PDF is not hosted here because its front matter contains personal academic identifiers. All reported findings above are from the actual thesis, including **Table 13, page 70**.
+
+## Status
+
+- [x] Verified the headline numbers against the original thesis.
+- [x] Added all 20 case–horizon comparisons and a visual heatmap.
+- [x] Added a standalone synthetic Python demo; executed it with a fixed seed.
+- [x] Passed four reproducibility tests.
+- [ ] Prepare and re-run a cleaned, shareable subset of the original research notebook.
+- [ ] Review final content before making this repository public.
+
+---
+**Portfolio message:** My interest lies in combining mathematical modelling, sound data foundations and clear decision-focused communication — not merely applying the most complicated model.
